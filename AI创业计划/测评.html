@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>途泰TUTAI - 测评</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5f6f7b;
+      --line: #d9e2e7;
+      --paper: #f7faf9;
+      --white: #ffffff;
+      --navy: #16324f;
+      --teal: #147d78;
+      --teal-soft: #d8f0ed;
+      --coral: #d95d39;
+      --gold: #c4932d;
+      --blue: #4169a8;
+      --violet: #7353a4;
+      --green: #3f8c5b;
+      --shadow: 0 18px 40px rgba(23, 32, 42, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    button, input { font: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px clamp(16px, 4vw, 48px);
+      border-bottom: 1px solid rgba(217, 226, 231, .9);
+      background: rgba(247, 250, 249, .94);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn,
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: white;
+      font-weight: 800;
+    }
+
+    .wrap {
+      padding: clamp(22px, 4vw, 46px) clamp(16px, 4vw, 48px) 60px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--coral);
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hint {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .assessment {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(23, 32, 42, .04);
+    }
+
+    .card h2,
+    .card h3 {
+      margin: 0 0 12px;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .profile-field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .profile-field label {
+      font-weight: 800;
+    }
+
+    .profile-field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+    }
+
+    .profile-field input:focus {
+      outline: 2px solid rgba(20, 125, 120, .22);
+      border-color: var(--teal);
+    }
+
+    .role {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+    }
+
+    .role.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    .test-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 12px;
+    }
+
+    .test-meta div {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f7faf9;
+    }
+
+    .test-meta strong {
+      display: block;
+      font-size: 20px;
+      color: var(--teal);
+    }
+
+    .test-meta span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .progress,
+    .track {
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8eef1;
+    }
+
+    #progressFill,
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--teal);
+      transition: width .2s ease;
+    }
+
+    .question {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .question:last-child { border-bottom: 0; }
+
+    .question h4 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      line-height: 1.55;
+    }
+
+    .option:has(input:checked) {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .option input {
+      margin-top: 4px;
+      accent-color: var(--teal);
+    }
+
+    .report {
+      position: sticky;
+      top: 86px;
+    }
+
+    .total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grade {
+      display: grid;
+      width: 96px;
+      height: 96px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--teal);
+      color: white;
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .canvas-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 290px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      background: #f2f6f6;
+    }
+
+    canvas {
+      width: min(100%, 320px);
+      max-width: 320px;
+      aspect-ratio: 1;
+    }
+
+    .bars,
+    .match-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr) 30px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .match-list { margin-top: 16px; }
+
+    .match {
+      display: grid;
+      gap: 6px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f2f6f6;
+    }
+
+    .match-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 800;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .locked-report {
+      display: grid;
+      gap: 10px;
+      place-items: center;
+      min-height: 260px;
+      padding: 22px;
+      border-radius: 8px;
+      background: #f2f6f6;
+      text-align: center;
+    }
+
+    .locked-report strong {
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .locked-report p {
+      max-width: 360px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .summary-card {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdfd;
+    }
+
+    .summary-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .summary-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .ai-summary {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid rgba(20, 125, 120, .28);
+      border-radius: 8px;
+      background: #f2fbfa;
+      color: var(--muted);
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .notice {
+      margin-top: 12px;
+      padding: 12px;
+      border-left: 4px solid var(--gold);
+      background: #fff8e8;
+      color: #6d5620;
+      line-height: 1.7;
+    }
+
+    .report-text {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdfd;
+      color: var(--muted);
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 980px) {
+      .intro,
+      .assessment {
+        grid-template-columns: 1fr;
+      }
+
+      .report { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .nav { display: none; }
+      .role-grid,
+      .profile-grid,
+      .test-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">T</div>
+      <span>途泰 TUTAI</span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="index.html">返回官网主页</a>
+      <a href="#report">测评报告</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">TUTAI正式测评</p>
+        <h1>AI时代人才能力与岗位适配测评</h1>
+        <p class="hint">填写当前岗位和未来发展岗位，并完成18道真实工作情景题，系统会按TUT模型生成 Talent 能力分、Utility 岗位适配度和 Transition 成长建议。</p>
+      </div>
+      <a class="btn" href="index.html#model">先了解TUT模型</a>
+    </section>
+
+    <section class="assessment">
+      <div class="card">
+        <h2>填写岗位信息</h2>
+        <div class="profile-grid">
+          <div class="profile-field">
+            <label for="currentRole">当前岗位</label>
+            <input id="currentRole" type="text" placeholder="例如：市场专员、销售顾问、运营主管" />
+          </div>
+          <div class="profile-field">
+            <label for="targetRole">未来想发展岗位</label>
+            <input id="targetRole" type="text" placeholder="例如：AI产品经理、增长运营、解决方案顾问" />
+          </div>
+        </div>
+        <div class="test-meta">
+          <div><strong id="answeredCount">0</strong><span>已完成题目</span></div>
+          <div><strong>18</strong><span>测评题目</span></div>
+          <div><strong>8-12分钟</strong><span>建议用时</span></div>
+        </div>
+        <div class="progress" aria-label="测评进度"><div id="progressFill"></div></div>
+        <div id="questions"></div>
+        <div class="actions">
+          <button class="btn primary" id="submitReport" type="button">提交报告</button>
+          <button class="btn" id="resetBottom" type="button">重置</button>
+        </div>
+      </div>
+
+      <aside class="card report" id="report">
+        <div class="locked-report" id="lockedReport">
+          <strong>报告待提交</strong>
+          <p>填写当前岗位、未来发展岗位，并完成全部18道题后，点击“提交报告”查看测评结果。</p>
+        </div>
+        <div id="reportResult" class="hidden">
+        <div class="total">
+          <div>
+            <h2 id="levelTitle">等待测评</h2>
+            <p class="hint" id="levelDesc">完成全部题目后生成正式报告。</p>
+          </div>
+          <div class="grade" id="grade">0/18</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="radar" width="360" height="360" aria-label="能力雷达图"></canvas>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="match-list" id="matches"></div>
+        <div class="summary-grid" id="summaryCards"></div>
+        <div class="ai-summary" id="aiSummary">完成测评后，可生成基于TUT模型的文字总结。</div>
+        <div class="actions">
+          <button class="btn primary" id="generateAiSummary" type="button">生成AI总结</button>
+          <button class="btn primary" id="copyReport" type="button">复制报告</button>
+          <button class="btn" id="downloadReport" type="button">下载报告</button>
+          <button class="btn" id="reset" type="button">重置</button>
+        </div>
+        <div class="notice">TUTAI测评结果用于人才盘点、成长建议和岗位初筛。正式招聘场景建议结合面试、作品和试岗任务共同判断。</div>
+        <div class="report-text" id="reportText"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const dimensions = [
+      { key: "tool", name: "AI工具驾驭", short: "工具", color: "#147d78", desc: "能选择、组合并校验AI工具，把工具能力转化为工作产出。" },
+      { key: "workflow", name: "任务拆解协作", short: "拆解", color: "#4169a8", desc: "能把复杂目标拆成步骤、提示词、输入输出和协作流程。" },
+      { key: "business", name: "业务场景理解", short: "业务", color: "#c4932d", desc: "理解行业、岗位、客户和流程，让AI服务真实业务问题。" },
+      { key: "data", name: "数据与自动化", short: "数据", color: "#d95d39", desc: "能用数据判断效果，并借助自动化减少重复劳动。" },
+      { key: "problem", name: "问题定义", short: "定义", color: "#3f8c5b", desc: "能识别真问题、约束条件、优先级和可验证指标。" },
+      { key: "delivery", name: "结果交付", short: "交付", color: "#7353a4", desc: "能产出清晰、可靠、可复用、可被业务采纳的成果。" }
+    ];
+
+    const roles = [
+      { name: "通用AI人才岗位", keywords: [], weights: { tool: 16, workflow: 17, business: 17, data: 16, problem: 17, delivery: 17 } },
+      { name: "AI产品助理", weights: { tool: 14, workflow: 18, business: 20, data: 14, problem: 18, delivery: 16 } },
+      { name: "AI运营增长", weights: { tool: 18, workflow: 18, business: 17, data: 18, problem: 12, delivery: 17 } },
+      { name: "AI销售顾问", weights: { tool: 14, workflow: 12, business: 24, data: 10, problem: 18, delivery: 22 } },
+      { name: "AI交付顾问", weights: { tool: 18, workflow: 22, business: 18, data: 14, problem: 12, delivery: 16 } }
+    ];
+
+    roles[1].keywords = ["产品", "产品经理", "产品助理", "需求", "项目"];
+    roles[2].keywords = ["运营", "增长", "内容", "用户", "市场"];
+    roles[3].keywords = ["销售", "客户", "商务", "顾问", "售前"];
+    roles[4].keywords = ["交付", "实施", "解决方案", "咨询", "项目经理"];
+
+    const questionSeed = [
+      ["tool", "领导让你两天内整理一份竞品/客户/行业资料，你通常会怎么开始？", ["先搜索几篇资料拼成初稿。", "先列提纲，再查找和整理资料。", "先明确用途和判断标准，再用工具收集、筛选和核对信息。", "先设计资料来源、核验规则和输出模板，保证别人也能复用。"]],
+      ["tool", "你需要快速完成一份对外材料，但资料来源不完整，你会怎么处理？", ["先把材料写出来，缺的地方后面再补。", "把已有资料整理好，再补一些公开信息。", "标注不确定信息，补充来源，并请相关人确认关键事实。", "建立事实清单、证据来源和风险提示，确保材料能直接对外使用。"]],
+      ["tool", "团队里出现一个新工具或新系统，你通常如何判断是否值得引入？", ["看界面和功能是否好用。", "自己试一下，看能不能节省时间。", "用真实任务测试效果、成本、稳定性和学习成本。", "组织小范围试点，形成评估结论、使用边界和推广建议。"]],
+      ["workflow", "一个跨部门任务没有明确负责人，你会怎么推进？", ["等上级明确安排后再做。", "先完成自己能做的部分。", "梳理目标、节点、依赖关系和每个人的输入输出。", "建立推进表、风险清单和例会机制，让任务持续向前。"]],
+      ["workflow", "你负责的任务反复返工，最可能的处理方式是？", ["继续按反馈修改，直到对方满意。", "问清楚这次具体要改哪里。", "复盘目标、标准、沟通节点和交付格式哪里不清楚。", "把返工原因沉淀成检查清单，调整后续流程和协作方式。"]],
+      ["workflow", "你发现某项日常工作每周都重复发生，你会怎么处理？", ["继续按原方式做，熟练后会更快。", "保存几个常用模板，下次直接套用。", "拆成固定步骤，整理成标准流程和检查项。", "推动流程自动化或半自动化，并评估节省时间和质量变化。"]],
+      ["business", "业务方提出“想提高转化率”，你最先关注什么？", ["先找一些常见增长方法。", "先了解目前转化率是多少。", "拆解用户来源、关键环节、流失原因和影响指标。", "结合业务目标、用户分层和成本约束，确定最值得验证的改进点。"]],
+      ["business", "客户说“你们方案不错，但我们现在不急”，你会怎么判断下一步？", ["过段时间再联系。", "追问客户什么时候会考虑。", "确认客户真实痛点、决策链、预算和当前替代方案。", "判断客户所处阶段，设计下一次沟通目标和价值证明材料。"]],
+      ["business", "你接到一个新岗位任务，如何判断工作重点？", ["先看岗位说明里写了什么。", "问直属负责人最急的事是什么。", "梳理岗位服务对象、核心任务、交付物和评价标准。", "理解岗位在业务链条里的价值，并确定短期产出和长期能力要求。"]],
+      ["data", "你完成一项工作后，通常如何判断效果？", ["看领导或客户是否满意。", "看是否按时完成。", "结合效率、质量、成本和反馈做判断。", "提前设定指标，完成后做前后对比和复盘。"]],
+      ["data", "你需要处理客户、员工或合同信息时，通常怎么做？", ["按工作需要直接使用。", "不公开传播就可以。", "尽量减少使用范围，隐去敏感内容，并确认权限。", "按信息敏感程度分级处理，明确存储、使用和共享规则。"]],
+      ["data", "团队想把一项工作流程线上化，你最关注什么？", ["系统功能是否足够多。", "上线后大家是否愿意用。", "流程节点、数据字段、权限和异常处理是否清楚。", "线上化后能否形成数据闭环，支持管理和持续优化。"]],
+      ["problem", "面对一句很笼统的需求，例如“帮我做个方案”，你会怎么做？", ["先做一个大概版本给对方看。", "找几个类似方案参考。", "先确认目标对象、使用场景、预算、时间和成功标准。", "进一步区分真正问题、约束条件、决策人和验证方式。"]],
+      ["problem", "当大家都在讨论解决方案时，你发现问题本身还没说清，你会怎么做？", ["先跟着讨论，避免打断节奏。", "私下再问清楚背景。", "把关键假设和不确定点提出来确认。", "组织大家重新对齐目标、问题边界、优先级和判断标准。"]],
+      ["problem", "如果一个新项目看起来很有前景，但资源有限，你会怎么判断是否投入？", ["看上级是否重视。", "看市场上是否已经有人在做。", "评估价值、成本、风险、时间和现有能力是否匹配。", "设计最小验证方案，用小成本验证关键假设后再决定。"]],
+      ["delivery", "你交付一份方案或报告时，通常会做到什么程度？", ["把内容写完整即可。", "排版清楚，表达顺畅。", "包含结论、依据、行动建议和关键风险。", "让接收方能直接决策或执行，并附上后续跟进计划。"]],
+      ["delivery", "你把一个新方法教给同事时，通常怎么做？", ["告诉对方怎么操作。", "写一份简单说明。", "给出步骤、模板、案例和常见错误。", "设计培训、练习、验收标准和反馈机制。"]],
+      ["delivery", "交付结果没有被采纳时，你会怎么处理？", ["再做几个版本给对方选。", "问对方哪里不满意。", "对齐评价标准，复盘需求理解、过程和交付形式。", "把反馈转化为改进规则，更新方法、模板或协作流程。"]]
+    ];
+
+    const questions = questionSeed.map((item, index) => ({
+      id: `q${index + 1}`,
+      dim: item[0],
+      text: item[1],
+      options: item[2].map((text, optionIndex) => ({ text, score: [25, 55, 80, 100][optionIndex] }))
+    }));
+
+    const levels = [
+      { min: 0, title: "L1 认知入门", desc: "知道AI能做什么，适合从基础工具和岗位任务开始训练。", advice: "先建立工具清单，完成信息整理、文案初稿、资料归纳等低风险任务。" },
+      { min: 45, title: "L2 工具可用", desc: "能完成基础任务，但还需要增强业务理解和稳定交付。", advice: "选择一个固定岗位场景，把提示词、素材、检查标准沉淀成模板。" },
+      { min: 65, title: "L3 场景熟练", desc: "能把AI嵌入业务流程，稳定交付可复用成果。", advice: "继续提升问题定义和数据反馈能力，开始负责小型AI流程改造。" },
+      { min: 82, title: "L4 体系优化", desc: "能设计工作流、沉淀方法，并带动团队提效。", advice: "把个人方法产品化，形成团队手册、流程指标和培训机制。" },
+      { min: 93, title: "L5 创新引领", desc: "能发现新机会，推动岗位、产品或组织能力重构。", advice: "面向业务模式创新，建立跨岗位、跨系统的AI能力方案。" }
+    ];
+
+    const state = { currentRole: "", targetRole: "", answers: {}, submitted: false };
+    const questionsEl = document.querySelector("#questions");
+    const currentRoleEl = document.querySelector("#currentRole");
+    const targetRoleEl = document.querySelector("#targetRole");
+    const answeredCountEl = document.querySelector("#answeredCount");
+    const progressFillEl = document.querySelector("#progressFill");
+    const gradeEl = document.querySelector("#grade");
+    const levelTitleEl = document.querySelector("#levelTitle");
+    const levelDescEl = document.querySelector("#levelDesc");
+    const barsEl = document.querySelector("#bars");
+    const matchesEl = document.querySelector("#matches");
+    const summaryCardsEl = document.querySelector("#summaryCards");
+    const aiSummaryEl = document.querySelector("#aiSummary");
+    const reportTextEl = document.querySelector("#reportText");
+    const lockedReportEl = document.querySelector("#lockedReport");
+    const reportResultEl = document.querySelector("#reportResult");
+    const canvas = document.querySelector("#radar");
+    const ctx = canvas.getContext("2d");
+
+    function init() {
+      questionsEl.innerHTML = questions.map((question, index) => `
+        <article class="question">
+          <h4>${index + 1}. ${question.text}</h4>
+          <div class="options">
+            ${question.options.map(option => `
+              <label class="option">
+                <input type="radio" name="${question.id}" value="${option.score}" data-question="${question.id}" data-dim="${question.dim}" />
+                <span>${option.text}</span>
+              </label>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      currentRoleEl.addEventListener("input", event => {
+        state.currentRole = event.target.value.trim();
+        state.submitted = false;
+        render();
+      });
+
+      targetRoleEl.addEventListener("input", event => {
+        state.targetRole = event.target.value.trim();
+        state.submitted = false;
+        render();
+      });
+
+      questionsEl.addEventListener("change", event => {
+        const input = event.target;
+        if (!input.matches("input[type='radio']")) return;
+        state.answers[input.dataset.question] = { dim: input.dataset.dim, score: Number(input.value) };
+        state.submitted = false;
+        render();
+      });
+
+      document.querySelector("#reset").addEventListener("click", () => {
+        resetAssessment();
+      });
+
+      document.querySelector("#resetBottom").addEventListener("click", resetAssessment);
+
+      document.querySelector("#submitReport").addEventListener("click", () => {
+        const answered = Object.keys(state.answers).length;
+        const profileComplete = Boolean(state.currentRole && state.targetRole);
+        if (!profileComplete || answered !== questions.length) {
+          state.submitted = false;
+          render();
+          document.querySelector("#report").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        state.submitted = true;
+        render();
+        document.querySelector("#report").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.querySelector("#copyReport").addEventListener("click", async () => {
+        if (!state.submitted) {
+          lockedReportEl.innerHTML = `<strong>请先提交报告</strong><p>完成岗位信息和全部题目后，点击“提交报告”再复制结果。</p>`;
+          return;
+        }
+        const text = fullReportText();
+        try {
+          await navigator.clipboard.writeText(text);
+          document.querySelector("#copyReport").textContent = "已复制";
+          setTimeout(() => document.querySelector("#copyReport").textContent = "复制报告", 1200);
+        } catch {
+          window.prompt("复制以下报告", text);
+        }
+      });
+
+      document.querySelector("#downloadReport").addEventListener("click", () => {
+        if (!state.submitted) {
+          lockedReportEl.innerHTML = `<strong>请先提交报告</strong><p>完成岗位信息和全部题目后，点击“提交报告”再下载结果。</p>`;
+          return;
+        }
+        const blob = new Blob([fullReportText()], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `TUTAI人才测评报告-${new Date().toISOString().slice(0, 10)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      document.querySelector("#generateAiSummary").addEventListener("click", generateAiSummary);
+
+      render();
+    }
+
+    function resetAssessment() {
+      state.answers = {};
+      state.currentRole = "";
+      state.targetRole = "";
+      state.submitted = false;
+      currentRoleEl.value = "";
+      targetRoleEl.value = "";
+      document.querySelectorAll("input[type='radio']").forEach(input => input.checked = false);
+      render();
+    }
+
+    function fullReportText() {
+      const base = reportTextEl.textContent.trim();
+      const aiText = aiSummaryEl.textContent.trim();
+      const hasAiText = aiText && !aiText.includes("完成测评后") && !aiText.includes("请先填写岗位信息");
+      return hasAiText ? `${base}\n\nAI深度总结：\n${aiText}` : base;
+    }
+
+    function getScores() {
+      const grouped = Object.fromEntries(dimensions.map(item => [item.key, []]));
+      Object.values(state.answers).forEach(answer => grouped[answer.dim].push(answer.score));
+      return Object.fromEntries(dimensions.map(item => {
+        const values = grouped[item.key];
+        const score = values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : 0;
+        return [item.key, score];
+      }));
+    }
+
+    function weightedScore(role, scores) {
+      return Math.round(dimensions.reduce((sum, item) => sum + scores[item.key] * role.weights[item.key] / 100, 0));
+    }
+
+    function benchmarkRole() {
+      const target = state.targetRole;
+      if (!target) return roles[0];
+      return roles.find(role => role.keywords && role.keywords.some(word => target.includes(word))) || roles[0];
+    }
+
+    function currentLevel(score) {
+      return [...levels].reverse().find(level => score >= level.min);
+    }
+
+    function scoreBand(score) {
+      if (score >= 88) return "优势突出";
+      if (score >= 75) return "表现稳定";
+      if (score >= 60) return "具备基础";
+      if (score >= 40) return "需要补强";
+      return "短板明显";
+    }
+
+    function buildSummary(scores, matched, total, level, selectedRole) {
+      const top = [...dimensions].sort((a, b) => scores[b.key] - scores[a.key])[0];
+      const weak = [...dimensions].sort((a, b) => scores[a.key] - scores[b.key])[0];
+      const currentRole = state.currentRole || "未填写";
+      const targetRole = state.targetRole || "未填写";
+      const fit = weightedScore(selectedRole, scores);
+      const secondWeak = [...dimensions].sort((a, b) => scores[a.key] - scores[b.key])[1];
+
+      return {
+        conclusion: `测评对象当前综合得分为${total}分，处于${level.title}。从${currentRole}向${targetRole}发展时，整体具备${scoreBand(total)}的AI时代岗位胜任基础。`,
+        talent: `Talent画像显示，${top.name}是当前最明显优势，得分${scores[top.key]}分；${weak.name}是优先补强项，得分${scores[weak.key]}分。整体能力结构更适合从真实任务中继续拉升，而不是只做工具训练。`,
+        utility: `Utility判断显示，系统参考${selectedRole.name}岗位画像计算，发展岗位适配度为${fit}%。当前最适合先承担边界清晰、能量化结果、有人复盘的业务任务。`,
+        transition: `Transition建议优先围绕${weak.name}和${secondWeak.name}做专项训练。建议用2-4周完成一个可展示作品或真实项目复盘，用结果证明岗位迁移能力。`,
+        risk: scores[weak.key] < 55 ? `${weak.name}偏低，可能导致任务理解、协作推进或最终交付不稳定，需要先补齐基础方法。` : `当前没有极端短板，但仍需要把能力沉淀成模板、案例和可复用流程。`
+      };
+    }
+
+    function buildReportPayload() {
+      const scores = getScores();
+      const total = Math.round(dimensions.reduce((sum, item) => sum + scores[item.key], 0) / dimensions.length);
+      const selectedRole = benchmarkRole();
+      const matched = roles.map(role => ({ name: role.name, score: weightedScore(role, scores) })).sort((a, b) => b.score - a.score);
+      const level = currentLevel(total);
+      const summary = buildSummary(scores, matched, total, level, selectedRole);
+      return {
+        brand: "途泰TUTAI",
+        model: "TUT",
+        currentRole: state.currentRole,
+        targetRole: state.targetRole,
+        benchmarkRole: selectedRole.name,
+        total,
+        level: level.title,
+        dimensions: Object.fromEntries(dimensions.map(item => [item.name, scores[item.key]])),
+        roleMatches: matched,
+        summary
+      };
+    }
+
+    async function generateAiSummary() {
+      const answered = Object.keys(state.answers).length;
+      const profileComplete = Boolean(state.currentRole && state.targetRole);
+      if (answered !== questions.length || !profileComplete || !state.submitted) {
+        aiSummaryEl.textContent = "请先填写岗位信息、完成全部题目并提交报告，再生成AI总结。";
+        return;
+      }
+
+      const payload = buildReportPayload();
+      aiSummaryEl.textContent = "正在生成AI总结...";
+
+      const endpoint = window.TUTAI_AI_ENDPOINT || localStorage.getItem("TUTAI_AI_ENDPOINT");
+      if (!endpoint) {
+        aiSummaryEl.textContent = [
+          "AI深度总结接口尚未配置。",
+          "",
+          "当前页面已生成结构化文字报告。上线时请配置安全后端接口 TUTAI_AI_ENDPOINT，由后端调用大模型，不要把API Key写在前端页面里。",
+          "",
+          "建议接口入参：当前岗位、未来岗位、六维得分、岗位适配度、TUT结构化结论。",
+          "",
+          "本次结构化总结：",
+          payload.summary.conclusion,
+          payload.summary.talent,
+          payload.summary.utility,
+          payload.summary.transition
+        ].join("\n");
+        return;
+      }
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        aiSummaryEl.textContent = data.summary || data.text || "AI接口已返回，但未包含summary字段。";
+      } catch (error) {
+        aiSummaryEl.textContent = `AI总结生成失败：${error.message}\n请检查后端接口是否可用。`;
+      }
+    }
+
+    function render() {
+      const scores = getScores();
+      const answered = Object.keys(state.answers).length;
+      const profileComplete = Boolean(state.currentRole && state.targetRole);
+      const complete = answered === questions.length && profileComplete;
+      const showReport = complete && state.submitted;
+      const total = Math.round(dimensions.reduce((sum, item) => sum + scores[item.key], 0) / dimensions.length);
+      const level = currentLevel(total);
+
+      answeredCountEl.textContent = answered;
+      progressFillEl.style.width = `${Math.round(answered / questions.length * 100)}%`;
+      lockedReportEl.classList.toggle("hidden", showReport);
+      reportResultEl.classList.toggle("hidden", !showReport);
+
+      if (!showReport) {
+        lockedReportEl.innerHTML = complete
+          ? `<strong>可以提交报告</strong><p>岗位信息和18道题已完成。点击左侧底部“提交报告”后查看正式测评结果。</p>`
+          : `<strong>报告待提交</strong><p>填写当前岗位、未来发展岗位，并完成全部18道题后，点击“提交报告”查看测评结果。当前题目进度：${answered}/${questions.length}。</p>`;
+      }
+
+      gradeEl.textContent = showReport ? total : profileComplete ? `${answered}/${questions.length}` : "填岗位";
+      levelTitleEl.textContent = showReport ? level.title : "等待提交";
+      levelDescEl.textContent = showReport ? level.desc : "提交报告后生成正式结果。";
+
+      barsEl.innerHTML = dimensions.map(item => `
+        <div class="bar-row">
+          <span>${item.short}</span>
+          <div class="track"><div class="fill" style="width:${scores[item.key]}%; background:${item.color}"></div></div>
+          <strong>${scores[item.key]}</strong>
+        </div>
+      `).join("");
+
+      const matched = roles.map(role => ({ name: role.name, score: weightedScore(role, scores) })).sort((a, b) => b.score - a.score);
+      matchesEl.innerHTML = matched.slice(0, 3).map(item => `
+        <div class="match">
+          <div class="match-top"><span>${item.name}</span><span>${item.score}%</span></div>
+          <div class="track"><div class="fill" style="width:${item.score}%"></div></div>
+        </div>
+      `).join("");
+
+      const top = [...dimensions].sort((a, b) => scores[b.key] - scores[a.key])[0];
+      const weak = [...dimensions].sort((a, b) => scores[a.key] - scores[b.key])[0];
+      const selectedRole = benchmarkRole();
+      const currentRole = state.currentRole || "未填写";
+      const targetRole = state.targetRole || "未填写";
+      const summary = buildSummary(scores, matched, total, level, selectedRole);
+
+      summaryCardsEl.innerHTML = showReport ? `
+        <article class="summary-card">
+          <h3>核心结论</h3>
+          <p>${summary.conclusion}</p>
+        </article>
+        <article class="summary-card">
+          <h3>Talent 人才画像</h3>
+          <p>${summary.talent}</p>
+        </article>
+        <article class="summary-card">
+          <h3>Utility 岗位效用</h3>
+          <p>${summary.utility}</p>
+        </article>
+        <article class="summary-card">
+          <h3>Transition 成长建议</h3>
+          <p>${summary.transition}</p>
+        </article>
+      ` : `
+        <article class="summary-card">
+          <h3>文字总结</h3>
+          <p>填写岗位信息并完成全部题目后，这里会生成核心结论、人才画像、岗位效用和成长建议。</p>
+        </article>
+      `;
+
+      if (!showReport) aiSummaryEl.textContent = "提交报告后，可生成基于TUT模型的文字总结。";
+
+      reportTextEl.textContent = showReport ?
+        `途泰TUTAI · TUT模型人才测评报告\n` +
+        `测评日期：${new Date().toLocaleDateString("zh-CN")}\n` +
+        `当前岗位：${currentRole}\n` +
+        `未来发展岗位：${targetRole}\n` +
+        `参考岗位画像：${selectedRole.name}\n` +
+        `综合等级：${level.title}（${total}分）\n` +
+        `发展岗位适配度：${weightedScore(selectedRole, scores)}%。\n` +
+        `六维得分：${dimensions.map(item => `${item.name}${scores[item.key]}分`).join("；")}。\n` +
+        `\n核心结论：${summary.conclusion}\n` +
+        `T · Talent 人才判断：${summary.talent}\n` +
+        `U · Utility 岗位效用：${summary.utility}\n` +
+        `T · Transition 转型建议：${summary.transition}\n` +
+        `风险提示：${summary.risk}\n` +
+        `\n成长建议：${level.advice}\n` +
+        `使用建议：本报告适合作为初筛、访谈和成长规划依据，不建议单独作为录用或淘汰决定。` :
+        `请先填写当前岗位、未来发展岗位，完成全部18道题并提交报告。\n当前题目进度：${answered}/${questions.length}。\n选择越贴近真实工作方式，报告越有参考价值。`;
+
+      drawRadar(showReport ? scores : Object.fromEntries(dimensions.map(item => [item.key, 0])));
+    }
+
+    function drawRadar(scores) {
+      const width = canvas.width;
+      const height = canvas.height;
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = 132;
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = "13px Microsoft YaHei, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let ring = 1; ring <= 4; ring++) drawPolygon(dimensions.map((_, i) => point(i, radius * ring / 4)), "#d9e2e7", null);
+
+      dimensions.forEach((item, index) => {
+        const outer = point(index, radius);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(outer.x, outer.y);
+        ctx.strokeStyle = "#d9e2e7";
+        ctx.stroke();
+        const label = point(index, radius + 25);
+        ctx.fillStyle = "#17202a";
+        ctx.fillText(item.short, label.x, label.y);
+      });
+
+      const scorePoints = dimensions.map((item, index) => point(index, radius * scores[item.key] / 100));
+      drawPolygon(scorePoints, "#147d78", "rgba(20, 125, 120, .22)");
+      scorePoints.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#147d78";
+        ctx.fill();
+      });
+
+      function point(index, r) {
+        const angle = -Math.PI / 2 + index * Math.PI * 2 / dimensions.length;
+        return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r };
+      }
+
+      function drawPolygon(points, stroke, fill) {
+        ctx.beginPath();
+        points.forEach((p, index) => index ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.closePath();
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill();
+        }
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
